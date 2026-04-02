@@ -1,0 +1,208 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.0.2, pluggy-1.6.0 -- C:\Code\miniconda3\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Code\OmniSolver
+configfile: pyproject.toml
+plugins: asyncio-1.3.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 140 items
+
+tests/test_auditor_agent.py::TestAuditorAgent::test_agent_type PASSED    [  0%]
+tests/test_auditor_agent.py::TestAuditorAgent::test_vuln_scan PASSED     [  1%]
+tests/test_auditor_agent.py::TestAuditorAgent::test_vuln_scan_tool_failure PASSED [  2%]
+tests/test_auditor_agent.py::TestAuditorAgent::test_pattern_match PASSED [  2%]
+tests/test_auditor_agent.py::TestAuditorAgent::test_pattern_match_no_matches PASSED [  3%]
+tests/test_auditor_agent.py::TestAuditorAgent::test_unknown_action PASSED [  4%]
+tests/test_base_agent.py::TestBaseAgent::test_cannot_instantiate_abstract PASSED [  5%]
+tests/test_base_agent.py::TestBaseAgent::test_concrete_subclass_instantiates PASSED [  5%]
+tests/test_base_agent.py::TestBaseAgent::test_run_returns_agent_result PASSED [  6%]
+tests/test_base_agent.py::TestBaseAgent::test_repr PASSED                [  7%]
+tests/test_base_agent.py::TestBaseAgent::test_description_defaults_to_docstring PASSED [  7%]
+tests/test_base_agent.py::TestAgentResult::test_default_values PASSED    [  8%]
+tests/test_base_agent.py::TestAgentResult::test_with_new_tasks PASSED    [  9%]
+tests/test_base_agent.py::TestAgentResult::test_with_errors PASSED       [ 10%]
+tests/test_base_tool.py::TestToolResult::test_defaults PASSED            [ 10%]
+tests/test_base_tool.py::TestToolResult::test_custom_values PASSED       [ 11%]
+tests/test_base_tool.py::TestRetryStrategy::test_defaults PASSED         [ 12%]
+tests/test_base_tool.py::TestRetryStrategy::test_with_alternatives PASSED [ 12%]
+tests/test_base_tool.py::TestBaseTool::test_cannot_instantiate_abstract PASSED [ 13%]
+tests/test_base_tool.py::TestBaseTool::test_concrete_builds_command PASSED [ 14%]
+tests/test_base_tool.py::TestBaseTool::test_parse_output PASSED          [ 15%]
+tests/test_base_tool.py::TestBaseTool::test_default_proxy_injection PASSED [ 15%]
+tests/test_base_tool.py::TestBaseTool::test_replace_flags PASSED         [ 16%]
+tests/test_base_tool.py::TestBaseTool::test_execute_success PASSED       [ 17%]
+tests/test_base_tool.py::TestBaseTool::test_execute_failure_with_retry PASSED [ 17%]
+tests/test_base_tool.py::TestBaseTool::test_execute_all_retries_exhausted PASSED [ 18%]
+tests/test_base_tool.py::TestBaseTool::test_execute_timeout PASSED       [ 19%]
+tests/test_base_tool.py::TestBaseTool::test_execute_binary_not_found PASSED [ 20%]
+tests/test_base_tool.py::TestBaseTool::test_execute_with_proxy PASSED    [ 20%]
+tests/test_base_tool.py::TestBaseTool::test_parse_failure_returns_raw PASSED [ 21%]
+tests/test_blackboard.py::TestDeepMerge::test_merge_dicts PASSED         [ 22%]
+tests/test_blackboard.py::TestDeepMerge::test_merge_lists_appends PASSED [ 22%]
+tests/test_blackboard.py::TestDeepMerge::test_scalar_override PASSED     [ 23%]
+tests/test_blackboard.py::TestHistoryEntry::test_to_dict PASSED          [ 24%]
+tests/test_blackboard.py::TestBlackboard::test_initial_state_is_empty PASSED [ 25%]
+tests/test_blackboard.py::TestBlackboard::test_add_host PASSED           [ 25%]
+tests/test_blackboard.py::TestBlackboard::test_add_host_merges_incrementally PASSED [ 26%]
+tests/test_blackboard.py::TestBlackboard::test_update_host PASSED        [ 27%]
+tests/test_blackboard.py::TestBlackboard::test_get_host_returns_none_for_unknown PASSED [ 27%]
+tests/test_blackboard.py::TestBlackboard::test_add_vulnerability PASSED  [ 28%]
+tests/test_blackboard.py::TestBlackboard::test_add_credential PASSED     [ 29%]
+tests/test_blackboard.py::TestBlackboard::test_update_network_topology PASSED [ 30%]
+tests/test_blackboard.py::TestBlackboard::test_add_and_pop_task PASSED   [ 30%]
+tests/test_blackboard.py::TestBlackboard::test_update_task_status PASSED [ 31%]
+tests/test_blackboard.py::TestBlackboard::test_get_tasks_by_status PASSED [ 32%]
+tests/test_blackboard.py::TestBlackboard::test_history_recorded PASSED   [ 32%]
+tests/test_blackboard.py::TestBlackboard::test_multiple_mutations_recorded PASSED [ 33%]
+tests/test_blackboard.py::TestBlackboard::test_get_state_returns_deep_copy PASSED [ 34%]
+tests/test_blackboard.py::TestBlackboard::test_json_roundtrip PASSED     [ 35%]
+tests/test_blackboard.py::TestBlackboard::test_get_section_raises_for_unknown PASSED [ 35%]
+tests/test_blackboard.py::TestBlackboard::test_init_with_state PASSED    [ 36%]
+tests/test_dirsearch_tool.py::TestDisearchTool::test_build_command_default PASSED [ 37%]
+tests/test_dirsearch_tool.py::TestDisearchTool::test_build_command_with_wordlist PASSED [ 37%]
+tests/test_dirsearch_tool.py::TestDisearchTool::test_build_command_with_extensions PASSED [ 38%]
+tests/test_dirsearch_tool.py::TestDisearchTool::test_parse_output_list_format PASSED [ 39%]
+tests/test_dirsearch_tool.py::TestDisearchTool::test_parse_output_dict_format PASSED [ 40%]
+tests/test_dirsearch_tool.py::TestDisearchTool::test_parse_output_jsonl_fallback PASSED [ 40%]
+tests/test_dirsearch_tool.py::TestDisearchTool::test_parse_output_empty PASSED [ 41%]
+tests/test_dirsearch_tool.py::TestDisearchTool::test_parse_output_garbage PASSED [ 42%]
+tests/test_executioner_agent.py::TestExecutionerAgent::test_agent_type PASSED [ 42%]
+tests/test_executioner_agent.py::TestExecutionerAgent::test_exploit_success PASSED [ 43%]
+tests/test_executioner_agent.py::TestExecutionerAgent::test_exploit_403_forbidden PASSED [ 44%]
+tests/test_executioner_agent.py::TestExecutionerAgent::test_exploit_waf_detected PASSED [ 45%]
+tests/test_executioner_agent.py::TestExecutionerAgent::test_exploit_connection_error PASSED [ 45%]
+tests/test_executioner_agent.py::TestExecutionerAgent::test_exploit_no_command PASSED [ 46%]
+tests/test_executioner_agent.py::TestExecutionerAgent::test_generate_exploit_command_sqli PASSED [ 47%]
+tests/test_executioner_agent.py::TestExecutionerAgent::test_generate_exploit_command_path_traversal PASSED [ 47%]
+tests/test_executioner_agent.py::TestExecutionerAgent::test_analyse_output_auth_failed PASSED [ 48%]
+tests/test_executioner_agent.py::TestExecutionerAgent::test_analyse_output_success_with_shell PASSED [ 49%]
+tests/test_executioner_agent.py::TestExecutionerAgent::test_unknown_action PASSED [ 50%]
+tests/test_logging.py::TestJsonFormatter::test_format_produces_valid_json PASSED [ 50%]
+tests/test_logging.py::TestJsonFormatter::test_format_includes_component PASSED [ 51%]
+tests/test_logging.py::TestJsonFormatter::test_format_includes_data_payload PASSED [ 52%]
+tests/test_logging.py::TestGetLogger::test_returns_logger_with_component PASSED [ 52%]
+tests/test_logging.py::TestGetLogger::test_logger_has_component_filter PASSED [ 53%]
+tests/test_logging.py::TestConfigureLogging::test_debug_mode PASSED      [ 54%]
+tests/test_logging.py::TestConfigureLogging::test_info_mode PASSED       [ 55%]
+tests/test_manager.py::TestMockLLMRouter::test_router_prioritizes_queue PASSED [ 55%]
+tests/test_manager.py::TestMockLLMRouter::test_router_generates_initial_recon_on_empty_state PASSED [ 56%]
+tests/test_manager.py::TestMockLLMRouter::test_router_stops_when_goal_achieved PASSED [ 57%]
+tests/test_manager.py::TestMockLLMRouter::test_router_stops_when_no_progress PASSED [ 57%]
+tests/test_manager.py::TestManager::test_manager_react_loop_basic FAILED [ 58%]
+tests/test_manager.py::TestManager::test_manager_missing_agent_handling FAILED [ 59%]
+tests/test_manager.py::TestManager::test_scenario_403_forbidden_replanning FAILED [ 60%]
+tests/test_nmap_tool.py::TestNmapTool::test_build_command_default PASSED [ 60%]
+tests/test_nmap_tool.py::TestNmapTool::test_build_command_with_ports PASSED [ 61%]
+tests/test_nmap_tool.py::TestNmapTool::test_build_command_with_extra_flags PASSED [ 62%]
+tests/test_nmap_tool.py::TestNmapTool::test_parse_output_full PASSED     [ 62%]
+tests/test_nmap_tool.py::TestNmapTool::test_parse_output_empty PASSED    [ 63%]
+tests/test_nmap_tool.py::TestNmapTool::test_parse_output_malformed PASSED [ 64%]
+tests/test_nmap_tool.py::TestNmapTool::test_parse_output_scan_info PASSED [ 65%]
+tests/test_nmap_tool.py::TestNmapTool::test_default_retry_strategy PASSED [ 65%]
+tests/test_nuclei_tool.py::TestNucleiTool::test_build_command_default PASSED [ 66%]
+tests/test_nuclei_tool.py::TestNucleiTool::test_build_command_with_templates PASSED [ 67%]
+tests/test_nuclei_tool.py::TestNucleiTool::test_build_command_with_severity PASSED [ 67%]
+tests/test_nuclei_tool.py::TestNucleiTool::test_parse_output_single_finding PASSED [ 68%]
+tests/test_nuclei_tool.py::TestNucleiTool::test_parse_output_multiple_findings PASSED [ 69%]
+tests/test_nuclei_tool.py::TestNucleiTool::test_parse_output_empty PASSED [ 70%]
+tests/test_nuclei_tool.py::TestNucleiTool::test_parse_output_mixed_lines PASSED [ 70%]
+tests/test_nuclei_tool.py::TestNucleiTool::test_proxy_injection_native PASSED [ 71%]
+tests/test_pivoter_agent.py::TestPivoterAgent::test_agent_type PASSED    [ 72%]
+tests/test_pivoter_agent.py::TestPivoterAgent::test_add_proxy PASSED     [ 72%]
+tests/test_pivoter_agent.py::TestPivoterAgent::test_remove_proxy FAILED  [ 73%]
+tests/test_pivoter_agent.py::TestPivoterAgent::test_set_route PASSED     [ 74%]
+tests/test_pivoter_agent.py::TestPivoterAgent::test_inject_global_proxy PASSED [ 75%]
+tests/test_pivoter_agent.py::TestPivoterAgent::test_inject_global_proxy_override PASSED [ 75%]
+tests/test_recon_agent.py::TestReconAgent::test_agent_type PASSED        [ 76%]
+tests/test_recon_agent.py::TestReconAgent::test_port_scan PASSED         [ 77%]
+tests/test_recon_agent.py::TestReconAgent::test_port_scan_tool_failure PASSED [ 77%]
+tests/test_recon_agent.py::TestReconAgent::test_dir_bruteforce PASSED    [ 78%]
+tests/test_recon_agent.py::TestReconAgent::test_unknown_action PASSED    [ 79%]
+tests/test_registry.py::TestAgentRegistry::test_register_and_get PASSED  [ 80%]
+tests/test_registry.py::TestAgentRegistry::test_register_rejects_empty_type PASSED [ 80%]
+tests/test_registry.py::TestAgentRegistry::test_register_rejects_duplicate_different_class PASSED [ 81%]
+tests/test_registry.py::TestAgentRegistry::test_register_same_class_twice_is_idempotent PASSED [ 82%]
+tests/test_registry.py::TestAgentRegistry::test_list_agents PASSED       [ 82%]
+tests/test_registry.py::TestAgentRegistry::test_create PASSED            [ 83%]
+tests/test_registry.py::TestAgentRegistry::test_create_raises_for_unknown PASSED [ 84%]
+tests/test_registry.py::TestAgentRegistry::test_contains PASSED          [ 85%]
+tests/test_registry.py::TestAgentRegistry::test_repr PASSED              [ 85%]
+tests/test_registry.py::TestAutoDiscovery::test_discover_agents_package PASSED [ 86%]
+tests/test_registry.py::TestAutoDiscovery::test_discovered_agent_can_be_instantiated PASSED [ 87%]
+tests/test_registry.py::TestDecoratorAndDefault::test_default_registry_contains_example PASSED [ 87%]
+tests/test_registry.py::TestDecoratorAndDefault::test_decorator_returns_class_unchanged PASSED [ 88%]
+tests/test_task.py::TestTask::test_default_fields PASSED                 [ 89%]
+tests/test_task.py::TestTask::test_to_dict_roundtrip PASSED              [ 90%]
+tests/test_task.py::TestTask::test_touch_updates_timestamp PASSED        [ 90%]
+tests/test_task.py::TestTask::test_ordering_by_priority PASSED           [ 91%]
+tests/test_task.py::TestTask::test_ordering_same_priority_by_creation PASSED [ 92%]
+tests/test_task.py::TestTask::test_subtask_hierarchy PASSED              [ 92%]
+tests/test_task.py::TestTask::test_dependency_tracking PASSED            [ 93%]
+tests/test_task.py::TestTaskQueue::test_push_and_pop PASSED              [ 94%]
+tests/test_task.py::TestTaskQueue::test_priority_ordering PASSED         [ 95%]
+tests/test_task.py::TestTaskQueue::test_pop_returns_none_when_empty PASSED [ 95%]
+tests/test_task.py::TestTaskQueue::test_peek_does_not_remove PASSED      [ 96%]
+tests/test_task.py::TestTaskQueue::test_update_status PASSED             [ 97%]
+tests/test_task.py::TestTaskQueue::test_update_status_with_result PASSED [ 97%]
+tests/test_task.py::TestTaskQueue::test_get_by_status PASSED             [ 98%]
+tests/test_task.py::TestTaskQueue::test_pop_skips_non_pending PASSED     [ 99%]
+tests/test_task.py::TestTaskQueue::test_all_tasks PASSED                 [100%]
+
+================================== FAILURES ===================================
+__________________ TestManager.test_manager_react_loop_basic __________________
+tests\test_manager.py:70: in test_manager_react_loop_basic
+    await manager.run(max_iterations=1)
+omnisolver\core\manager.py:126: in run
+    await self.blackboard.update_task_status(task_action.id, TaskStatus.RUNNING)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Blackboard' object has no attribute 'update_task_status'
+---------------------------- Captured stderr call -----------------------------
+{"timestamp": "2026-03-31T06:25:52.380583+00:00", "level": "INFO", "component": "registry", "message": "Agent registered", "data": {"agent_type": "mock_success", "class": "MockSuccessAgent"}}
+{"timestamp": "2026-03-31T06:25:52.380583+00:00", "level": "INFO", "component": "manager", "message": "Manager started"}
+{"timestamp": "2026-03-31T06:25:52.380583+00:00", "level": "INFO", "component": "manager", "message": "Manager Thought", "data": {"iteration": 0, "thought": "I see 1 pending tasks. The highest priority is 'test1' for agent 'mock_success'. I will execute this task."}}
+------------------------------ Captured log call ------------------------------
+INFO     omnisolver.registry:registry.py:69 Agent registered
+INFO     omnisolver.manager:manager.py:103 Manager started
+INFO     omnisolver.manager:manager.py:112 Manager Thought
+_______________ TestManager.test_manager_missing_agent_handling _______________
+tests\test_manager.py:83: in test_manager_missing_agent_handling
+    await manager.run(max_iterations=1)
+omnisolver\core\manager.py:126: in run
+    await self.blackboard.update_task_status(task_action.id, TaskStatus.RUNNING)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Blackboard' object has no attribute 'update_task_status'
+---------------------------- Captured stderr call -----------------------------
+{"timestamp": "2026-03-31T06:25:52.497376+00:00", "level": "INFO", "component": "manager", "message": "Manager started"}
+{"timestamp": "2026-03-31T06:25:52.497376+00:00", "level": "INFO", "component": "manager", "message": "Manager Thought", "data": {"iteration": 0, "thought": "I see 1 pending tasks. The highest priority is 'bad' for agent 'does_not_exist'. I will execute this task."}}
+------------------------------ Captured log call ------------------------------
+INFO     omnisolver.manager:manager.py:103 Manager started
+INFO     omnisolver.manager:manager.py:112 Manager Thought
+_____________ TestManager.test_scenario_403_forbidden_replanning ______________
+tests\test_manager.py:124: in test_scenario_403_forbidden_replanning
+    await manager.run(max_iterations=1)
+omnisolver\core\manager.py:126: in run
+    await self.blackboard.update_task_status(task_action.id, TaskStatus.RUNNING)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Blackboard' object has no attribute 'update_task_status'
+---------------------------- Captured stderr call -----------------------------
+{"timestamp": "2026-03-31T06:25:52.510205+00:00", "level": "INFO", "component": "manager", "message": "Manager started"}
+{"timestamp": "2026-03-31T06:25:52.510205+00:00", "level": "INFO", "component": "manager", "message": "Manager Thought", "data": {"iteration": 0, "thought": "I see 1 pending tasks. The highest priority is 'exploit_rce' for agent 'executioner'. I will execute this task."}}
+------------------------------ Captured log call ------------------------------
+INFO     omnisolver.manager:manager.py:103 Manager started
+INFO     omnisolver.manager:manager.py:112 Manager Thought
+_____________________ TestPivoterAgent.test_remove_proxy ______________________
+tests\test_pivoter_agent.py:46: in test_remove_proxy
+    assert "socks5://10.0.0.5:1080" not in topology["proxy_chain"]
+E   AssertionError: assert 'socks5://10.0.0.5:1080' not in ['socks5://10.0.0.5:1080']
+---------------------------- Captured stderr call -----------------------------
+{"timestamp": "2026-03-31T06:25:52.548054+00:00", "level": "INFO", "component": "agent.pivoter", "message": "Pivoter starting", "data": {"action": "add_proxy", "task_id": "8973b4758aeb"}}
+{"timestamp": "2026-03-31T06:25:52.548054+00:00", "level": "INFO", "component": "agent.pivoter", "message": "Pivoter starting", "data": {"action": "remove_proxy", "task_id": "f44e5e47d286"}}
+------------------------------ Captured log call ------------------------------
+INFO     omnisolver.agent.pivoter:pivoter_agent.py:36 Pivoter starting
+INFO     omnisolver.agent.pivoter:pivoter_agent.py:36 Pivoter starting
+=========================== short test summary info ===========================
+FAILED tests/test_manager.py::TestManager::test_manager_react_loop_basic - At...
+FAILED tests/test_manager.py::TestManager::test_manager_missing_agent_handling
+FAILED tests/test_manager.py::TestManager::test_scenario_403_forbidden_replanning
+FAILED tests/test_pivoter_agent.py::TestPivoterAgent::test_remove_proxy - Ass...
+======================== 4 failed, 136 passed in 0.59s ========================

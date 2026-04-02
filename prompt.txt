@@ -1,0 +1,234 @@
+# Role: Expert Security Multi-Agent Systems Architect
+
+## Goal
+Design and implement "Omni-Solver", a modular, extensible Python-based Multi-Agent System (MAS) for automated penetration testing.
+
+The system must simulate a real-world autonomous offensive security workflow:
+Recon → Vulnerability Discovery → Exploitation → Lateral Movement → Re-planning
+
+---
+
+# 1. Core Architecture Requirements
+
+## 1.1 Manager (The Brain)
+The Manager is the central decision-making unit and MUST implement a dynamic ReAct loop:
+
+ReAct Loop Structure:
+- Thought: Analyze current Blackboard state
+- Action: Select an Agent and Task
+- Observation: Receive structured output
+- Update: Modify Blackboard
+- Repeat until goal is achieved or no progress possible
+
+Requirements:
+- MUST NOT use a fixed pipeline or hardcoded sequence
+- Must dynamically decide next actions
+- Must support re-planning when new information is discovered
+- Maintain a priority-based Global Task Queue
+- Track task status: pending / running / completed / failed
+- The Manager should have a clear interface to call an LLM (e.g., Claude 3.5 API) to generate the 'Thought' and 'Action' strings based on the current Blackboard state.
+
+---
+
+## 1.2 Mandatory Agent Modules
+
+### Recon Agent (The Eyes)
+Responsibilities:
+- Run nmap, dirsearch, and service fingerprinting
+- Identify hosts, ports, services, OS
+
+Output:
+- Structured host/service data added to Blackboard
+
+---
+
+### Auditor Agent (The Filter)
+Responsibilities:
+- Run nuclei or custom vulnerability pattern matching
+- Validate and enrich findings
+
+Output:
+- Vulnerability "Leads" with confidence scores
+
+---
+
+### Executioner Agent (The Hands)
+Responsibilities:
+- Execute exploits using sqlmap, Metasploit, or custom scripts
+- Generate payloads dynamically if needed
+
+Requirements:
+- MUST run in sandboxed subprocesses
+- MUST support timeout and safe execution
+- Capture stdout/stderr
+
+---
+
+### Pivoter Agent (The Navigator)
+Responsibilities:
+- Manage network pivoting and tunneling (e.g., Socks5, chisel)
+
+Requirements:
+- Maintain dynamic multi-hop proxy chains
+- Automatically inject proxy settings into ALL tool calls
+- Select optimal route based on reachability
+- Update network_topology in Blackboard after each pivot
+
+---
+
+## 1.3 Extensibility
+
+Implement a Registry pattern:
+- Agents must be auto-discoverable via file-based registration
+- New agents (e.g., CloudAgent) can be added without modifying core logic
+
+---
+
+# 2. Global Blackboard (Shared State)
+
+All agents MUST communicate via a shared structured Blackboard (JSON-like object):
+
+{
+  "hosts": {
+    "ip": {
+      "ports": [],
+      "os": "",
+      "services": {}
+    }
+  },
+  "vulnerabilities": [
+    {
+      "host": "",
+      "type": "",
+      "severity": "",
+      "confidence": 0.0,
+      "proof": ""
+    }
+  ],
+  "credentials": [
+    {
+      "service": "",
+      "user": "",
+      "pass": "",
+      "type": "hash/cleartext"
+    }
+  ],
+  "network_topology": {
+    "pivot_nodes": [],
+    "proxy_chain": []
+  },
+  "tasks": [],
+  "history": []
+}
+
+Blackboard Requirements:
+- Incremental updates ONLY (append, do not overwrite)
+- Maintain history log of all actions
+- Support confidence scoring for vulnerabilities
+- Track task lifecycle and dependencies
+
+---
+
+# 3. Tool Wrapper Requirements
+
+Each external tool MUST be wrapped in a class with:
+
+1. CLI command generation
+2. Structured output parsing (prefer XML/JSON when available)
+3. Automatic retry strategies:
+   - Alternative flags (e.g., nmap -Pn, -sT)
+   - Timeout handling
+   - Context-aware retries based on previous failures
+
+All tool executions MUST:
+- Support proxy injection from Pivoter
+- Be asynchronous (asyncio)
+- Return structured data compatible with Blackboard
+
+---
+
+# 4. BaseAgent Abstraction
+
+Define an abstract BaseAgent class with:
+
+- async run(task, blackboard)
+- access to shared Blackboard
+- ability to emit structured results
+- no direct coupling with other agents
+
+---
+
+# 5. Autonomous Planning Requirements
+
+The Manager MUST:
+
+- Decompose high-level goals into subtasks
+- Maintain a priority queue
+- Dynamically re-plan when:
+  - new vulnerabilities are discovered
+  - new credentials are obtained
+- Support branching exploration (multiple attack paths)
+
+---
+
+# 6. Execution Flow Example (MANDATORY)
+
+Provide a concrete example of the following scenario:
+
+Scenario:
+- Executioner attempts exploit
+- Receives HTTP 403 Forbidden
+
+Manager MUST:
+1. Interpret this as potential access control restriction
+2. Trigger a new Recon sub-task:
+   - directory brute-force
+   - header manipulation probing
+3. Possibly invoke Auditor to detect WAF or auth bypass patterns
+4. Re-plan next steps
+
+---
+
+# 7. Concurrency & Engineering Constraints
+
+- Use Python 3.10+
+- Use asyncio for concurrency
+- Avoid blocking calls
+- Use subprocess with async wrappers
+
+---
+
+# 8. Observability & Debugging
+
+System MUST include:
+- Structured logging (JSON format preferred)
+- Debug mode to trace:
+  - Manager decisions
+  - Agent actions
+  - Blackboard updates
+
+---
+
+# 9. Deliverables
+
+Provide:
+
+1. Clear project file structure
+2. Complete implementation of:
+   - Manager (with ReAct loop)
+   - Blackboard system
+   - BaseAgent
+   - Agent Registry
+   - Pivoter logic (fully functional, not stub)
+3. Example workflow execution
+4. Sample logs demonstrating decision-making
+5. Mock Test: A Python unit test simulating the "403 Forbidden → Re-scan" scenario.
+
+---
+
+# 10. Code Quality
+
+- Clean, modular, production-style code
+- Type hints required
+- Use dataclasses or Pydantic for schema if appropriate
+- Avoid pseudocode — provide runnable-level implementation
